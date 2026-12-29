@@ -34,9 +34,33 @@ section{padding:3.5rem 0}
 .bar i:nth-child(2){background:var(--orange)}
 .bar span{margin-left:.5rem;background:var(--paper);border-radius:99px;padding:.1rem .8rem;font-size:.85rem}
 .pad{padding:1.2rem;text-align:center}
-#arena{position:relative;height:13rem;margin-top:.8rem}
-#arena .btn{position:absolute;left:50%;top:50%;translate:-50% -50%;background:var(--pink);color:#fff;white-space:nowrap;font-size:1rem;transition:left .18s,top .18s}
-#say{min-height:3em;font-weight:800;color:var(--pink);margin:0}
+.billu{display:flex;gap:.6rem;align-items:flex-end;text-align:left}
+.billu img{width:66px;height:66px;border-radius:18px;border:4px solid var(--ink);animation:bob 1.6s ease-in-out infinite}
+.billu img.lol{animation:lol .12s linear 8}
+#say{margin:0;flex:1;min-height:4.2em;display:flex;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:16px 16px 16px 4px;padding:.5rem .8rem;font-weight:800;color:var(--pink)}
+.meter{display:flex;justify-content:space-between;margin:.8rem 0 0;padding:.45rem .8rem;border:3px dashed var(--ink);border-radius:12px;font-weight:900}
+.meter output{color:var(--pink);font-size:1.25rem}
+.meter output.bump{animation:bump .4s}
+#arena{position:relative;height:15rem;margin-top:.8rem}
+#arena .btn{position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap;font-size:1rem;transition:left .2s cubic-bezier(.3,1.6,.6,1),top .2s cubic-bezier(.3,1.6,.6,1),scale .25s,rotate .25s}
+#run{background:var(--pink);color:#fff}
+#keep{background:#2fbf6b;font-size:1.35rem;animation:beg 1s ease-in-out infinite}
+.pop{position:absolute;inset:.4rem;z-index:5;background:var(--yellow);border:4px solid var(--ink);border-radius:18px;box-shadow:0 8px 0 var(--ink);padding:.8rem;display:flex;flex-direction:column;justify-content:center;gap:.8rem;animation:pop .3s}
+.pop h3{font-size:1.3rem}
+#arena .pop .btn{position:static;translate:none;white-space:normal}
+.pop .x{position:absolute;right:.5rem;top:.3rem;background:none;border:0;font-size:1.5rem;font-weight:900;cursor:pointer;color:var(--ink)}
+.stamp{position:absolute;left:50%;top:42%;translate:-50% -50%;rotate:-12deg;z-index:6;font-size:clamp(2.2rem,11vw,3.3rem);font-weight:900;color:#d4145a;background:var(--paper);border:7px double #d4145a;border-radius:14px;padding:.1rem .8rem;animation:slam .35s ease-in;pointer-events:none}
+.bit{position:absolute;top:-2rem;z-index:4;font-size:1.6rem;animation:fall 1.8s ease-in forwards;pointer-events:none}
+.shake{animation:shake .45s}
+[hidden]{display:none!important}
+@keyframes bob{50%{translate:0 -6px;rotate:4deg}}
+@keyframes lol{25%{rotate:-14deg}75%{rotate:14deg}}
+@keyframes bump{50%{scale:1.6}}
+@keyframes beg{50%{scale:1.09}}
+@keyframes pop{from{scale:.2;rotate:-10deg}}
+@keyframes slam{from{scale:4;opacity:0}}
+@keyframes fall{to{top:110%;rotate:520deg}}
+@keyframes shake{20%,60%{translate:-10px 0}40%,80%{translate:10px 0}}
 .show{background:repeating-conic-gradient(from 0deg at 50% 55%,#3d1c5e 0 8deg,#4a2270 8deg 16deg);border-bottom:5px solid var(--ink);color:#fff;overflow:hidden}
 .show h2{text-shadow:0 4px 0 var(--ink)}
 .stage{position:relative;max-width:70rem;margin:0 auto}
@@ -80,8 +104,12 @@ footer a{color:var(--yellow)}
     <div class="window">
       <div class="bar"><i></i><i></i><i></i><span>scamcorp.com/cancel</span></div>
       <div class="pad">
-        <p id="say" aria-live="polite">Billu: Easy. Just press the button.</p>
-        <div id="arena"><button class="btn" id="run" type="button">Cancel my plan</button></div>
+        <div class="billu"><img id="face" src="icon.webp" alt="Billu the receipt" width="66" height="66"><p id="say" aria-live="polite">Easy! Just press the button. I would never trick you. 😇</p></div>
+        <div class="meter"><span>Your bill</span><output id="bill">$999</output></div>
+        <div id="arena">
+          <button class="btn" id="run" type="button">Cancel my plan</button>
+          <button class="btn" id="keep" type="button" hidden>KEEP PAYING 💖</button>
+        </div>
       </div>
     </div>
   </div>
@@ -130,23 +158,76 @@ footer a{color:var(--yellow)}
 
 <script>
 (function(){
-  var b=document.getElementById('run'),a=document.getElementById('arena'),say=document.getElementById('say'),n=0,last=0;
-  var lines=['Billu: Oops. It moved.','Billu: So close! Not really.','Billu: Are you sure? The button is not.','Billu: A small chasing fee has been added.','Billu: Fine. One more try.'];
-  function dodge(){
-    if(n>=lines.length||Date.now()-last<250)return false;
-    last=Date.now();
-    var w=(a.clientWidth-b.offsetWidth)/2,h=(a.clientHeight-b.offsetHeight)/2-6;
-    var side=n%2?1:-1;
-    b.style.left=(a.clientWidth/2+side*w*(.5+Math.random()*.5))+'px';
-    b.style.top=(a.clientHeight/2+(Math.random()*2-1)*h)+'px';
-    say.textContent=lines[n++];
-    return true;
+  var $=function(i){return document.getElementById(i)};
+  var run=$('run'),keep=$('keep'),a=$('arena'),say=$('say'),bill=$('bill'),face=$('face'),box=a.closest('.window');
+  var step=0,money=999,last=0,timer;
+  function replay(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
+  function talk(t){say.textContent=t;replay(face,'lol')}
+  function charge(n){money+=n;bill.textContent='$'+money.toLocaleString('en-US');replay(bill,'bump')}
+  function move(x,y){
+    var w=Math.max(0,(a.clientWidth-run.offsetWidth)/2),h=Math.max(0,(a.clientHeight-run.offsetHeight)/2-8);
+    run.style.left=(a.clientWidth/2+x*w)+'px';run.style.top=(a.clientHeight/2+y*h)+'px';
   }
-  b.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')dodge()});
-  b.addEventListener('click',function(){
-    if(dodge())return;
-    if(n>=lines.length){say.textContent='Billu: You got me. The real tower is much meaner.';b.textContent='Cancelled ✓';}
-  });
+  function pop(title,buttons){
+    var d=document.createElement('div');d.className='pop';
+    d.innerHTML='<button type="button" class="x" aria-label="Close">✕</button><h3></h3>';
+    d.querySelector('h3').textContent=title;
+    d.querySelector('.x').onclick=function(){charge(5);talk('That ✕ is decoration. $5 decoration fee. 🤡');replay(box,'shake')};
+    buttons.forEach(function(x){
+      var b=document.createElement('button');b.type='button';b.className='btn';b.textContent=x[0];b.style.background=x[1];
+      b.onclick=function(){x[2](b,d)};d.appendChild(b);
+    });
+    a.appendChild(d);
+  }
+  var moves=[
+    function(){move(-.9,-.8);charge(49);talk('Oops! It has legs. $49 jogging fee. 🏃')},
+    function(){move(.9,.8);run.style.rotate='180deg';charge(99);talk('Now it is upside down. So is your bank balance. 🙃')},
+    function(){run.style.rotate='0deg';run.style.scale='.35';move(.8,-.9);charge(10);talk('The button went on a diet. Where is it? 🔍')},
+    function(){
+      run.style.scale='.7';move(0,.95);run.textContent='cancel (boring)';keep.hidden=false;keep.style.top='35%';
+      charge(1);talk('Look! A much prettier button. Press it. Please. 🥺');
+    },
+    function(){
+      keep.hidden=true;run.hidden=true;charge(199);talk('WAIT! I have been crying for 0.2 seconds. 😭');
+      pop('Are you REALLY REALLY sure?',[
+        ['No, charge me more 🤑','#2fbf6b',function(){charge(500);talk('Best customer ever! Still waiting for the other button. 😏')}],
+        ['Yes, cancel it','#fff7ea',function(b,d){
+          if(!b.dataset.ran){b.dataset.ran=1;b.style.transform='translateX(40%) rotate(8deg)';talk('Even the popup button runs. Family business. 🏃‍♂️');return}
+          d.remove();run.hidden=false;run.style.scale='1';run.textContent='CANCEL. NOW. 😤';move(0,0);talk('Fine. FINE. Press it. I will not move. Promise. 🤞');
+        }]
+      ]);
+    },
+    function(){finish()}
+  ];
+  function finish(){
+    run.hidden=true;charge(2000);talk('DECLINED! Haha. My lawyer says thank you. 😂');
+    var s=document.createElement('div');s.className='stamp';s.textContent='DECLINED';a.appendChild(s);replay(box,'shake');
+    for(var i=0;i<18;i++){
+      var f=document.createElement('span');f.className='bit';f.textContent=['🧾','💸','🪙'][i%3];
+      f.style.left=Math.random()*92+'%';f.style.animationDelay=Math.random()*.7+'s';a.appendChild(f);
+    }
+    timer=setTimeout(function(){
+      s.remove();
+      pop('Think you can do better?',[
+        ['▶ Beat me in the real game','#ffc52e',function(){location.href='https://play.google.com/store/apps/details?id=com.cancelkarkedikhao.app'}],
+        ['Try again (brave)','#fff7ea',reset]
+      ]);
+      a.querySelector('.pop .x').onclick=reset;
+    },2200);
+  }
+  function reset(){
+    clearTimeout(timer);
+    [].slice.call(a.querySelectorAll('.pop,.stamp,.bit')).forEach(function(e){e.remove()});
+    step=0;money=999;bill.textContent='$999';run.hidden=false;keep.hidden=true;
+    run.textContent='Cancel my plan';run.removeAttribute('style');talk('Back again? I missed your wallet. 🥰');
+  }
+  function next(){
+    if(Date.now()-last<350)return;
+    last=Date.now();moves[step++]();
+  }
+  run.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&step<3)next()});
+  run.addEventListener('click',next);
+  keep.addEventListener('click',function(){charge(300);talk('YESSS! I knew you loved me. $300 hug fee. 🤗')});
 })();
 (function(){
   var strip=document.querySelector('.strip'),imgs=[].slice.call(strip.querySelectorAll('img')),dots=document.querySelector('.dots');
