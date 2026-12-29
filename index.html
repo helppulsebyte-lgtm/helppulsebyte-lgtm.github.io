@@ -49,9 +49,10 @@ section{padding:3.5rem 0}
 .pop h3{font-size:1.3rem}
 #arena .pop .btn{position:static;translate:none;white-space:normal}
 .pop .x{position:absolute;right:.5rem;top:.3rem;background:none;border:0;font-size:1.5rem;font-weight:900;cursor:pointer;color:var(--ink)}
-.pop:has(.stamp){padding-top:4rem}
-.stamp{position:absolute;left:50%;top:4.6rem;translate:-50% -50%;rotate:-12deg;z-index:-1;font-size:clamp(2.6rem,15vw,4.4rem);font-weight:900;white-space:nowrap;color:#d4145a;opacity:.32;border:7px double #d4145a;border-radius:14px;padding:0 .6rem;pointer-events:none;animation:slam .35s ease-in}
-@keyframes slam{from{scale:3;opacity:0}}
+.pop:has(.stamp){padding-top:4.8rem;animation:pop .3s,thud .35s .75s}
+.stamp{position:absolute;left:50%;top:.55rem;translate:-50% 0;rotate:-7deg;z-index:10;font-size:clamp(1.8rem,9vw,2.8rem);line-height:1.2;font-weight:900;white-space:nowrap;color:#d4145a;background:var(--paper);border:7px double #d4145a;border-radius:14px;padding:0 .6rem;box-shadow:0 6px 14px rgba(43,26,18,.35);pointer-events:none;animation:slam .4s .4s cubic-bezier(.6,0,1,.6) both}
+@keyframes slam{from{scale:4.5;rotate:-30deg;opacity:0}60%{opacity:1}}
+@keyframes thud{25%{translate:0 9px;scale:1.03 .95}55%{translate:-6px -3px}80%{translate:4px 0}}
 .bit{position:absolute;top:0;z-index:6;font-size:1.6rem;opacity:0;animation:fall 1.8s ease-in forwards;pointer-events:none}
 .shake{animation:shake .45s}
 [hidden]{display:none!important}
@@ -244,6 +245,7 @@ footer{background:var(--ink);color:var(--ink);text-align:center;padding:3rem 1re
     ]);
     var card=a.querySelector('.pop'),s=document.createElement('div');
     s.className='stamp';s.textContent='DECLINED';card.insertBefore(s,card.querySelector('h3'));
+    s.addEventListener('animationend',function(){replay(box,'shake');if(navigator.vibrate)navigator.vibrate(90)});
     card.querySelector('.x').onclick=reset;
   }
   function reset(){
