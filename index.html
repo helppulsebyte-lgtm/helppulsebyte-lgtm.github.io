@@ -41,16 +41,16 @@ section{padding:3.5rem 0}
 .meter{display:flex;justify-content:space-between;margin:.8rem 0 0;padding:.45rem .8rem;border:3px dashed var(--ink);border-radius:12px;font-weight:900}
 .meter output{color:var(--pink);font-size:1.25rem}
 .meter output.bump{animation:bump .4s}
-#arena{position:relative;height:15rem;margin-top:.8rem}
+#arena{position:relative;min-height:15rem;margin-top:.8rem}
 #arena .btn{position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap;font-size:1rem;transition:left .2s cubic-bezier(.3,1.6,.6,1),top .2s cubic-bezier(.3,1.6,.6,1),scale .25s,rotate .25s}
 #run{background:var(--pink);color:#fff}
 #keep{background:#2fbf6b;font-size:1.35rem;animation:beg 1s ease-in-out infinite}
-.pop{position:absolute;inset:.4rem;z-index:5;background:var(--yellow);border:4px solid var(--ink);border-radius:18px;box-shadow:0 8px 0 var(--ink);padding:.8rem;display:flex;flex-direction:column;justify-content:center;gap:.8rem;animation:pop .3s}
+.pop{position:relative;z-index:5;min-height:14.5rem;background:var(--yellow);border:4px solid var(--ink);border-radius:18px;box-shadow:0 8px 0 var(--ink);padding:2rem .8rem 1rem;margin-bottom:.6rem;display:flex;flex-direction:column;justify-content:center;gap:.8rem;animation:pop .3s}
 .pop h3{font-size:1.3rem}
 #arena .pop .btn{position:static;translate:none;white-space:normal}
 .pop .x{position:absolute;right:.5rem;top:.3rem;background:none;border:0;font-size:1.5rem;font-weight:900;cursor:pointer;color:var(--ink)}
-.stamp{position:absolute;left:50%;top:42%;translate:-50% -50%;rotate:-12deg;z-index:6;font-size:clamp(2.2rem,11vw,3.3rem);font-weight:900;color:#d4145a;background:var(--paper);border:7px double #d4145a;border-radius:14px;padding:.1rem .8rem;animation:slam .35s ease-in;pointer-events:none}
-.bit{position:absolute;top:-2rem;z-index:4;font-size:1.6rem;animation:fall 1.8s ease-in forwards;pointer-events:none}
+.stamp{align-self:center;rotate:-7deg;font-size:clamp(1.9rem,10vw,3rem);line-height:1.2;font-weight:900;color:#d4145a;background:var(--paper);border:7px double #d4145a;border-radius:14px;padding:0 .7rem;animation:slam .35s ease-in}
+.bit{position:absolute;top:0;z-index:6;font-size:1.6rem;opacity:0;animation:fall 1.8s ease-in forwards;pointer-events:none}
 .shake{animation:shake .45s}
 [hidden]{display:none!important}
 @keyframes bob{50%{translate:0 -6px;rotate:4deg}}
@@ -59,7 +59,7 @@ section{padding:3.5rem 0}
 @keyframes beg{50%{scale:1.09}}
 @keyframes pop{from{scale:.2;rotate:-10deg}}
 @keyframes slam{from{scale:4;opacity:0}}
-@keyframes fall{to{top:110%;rotate:520deg}}
+@keyframes fall{10%{opacity:1}80%{opacity:1}to{top:90%;rotate:520deg;opacity:0}}
 @keyframes shake{20%,60%{translate:-10px 0}40%,80%{translate:10px 0}}
 .show{background:repeating-conic-gradient(from 0deg at 50% 55%,#3d1c5e 0 8deg,#4a2270 8deg 16deg);border-bottom:5px solid var(--ink);color:#fff;overflow:hidden}
 .show h2{text-shadow:0 4px 0 var(--ink)}
@@ -82,8 +82,21 @@ section{padding:3.5rem 0}
 .features{background:var(--teal);border-block:5px solid var(--ink)}
 .features h2{color:#fff}
 .last{text-align:center}
-footer{background:var(--ink);color:var(--paper);text-align:center;padding:2rem 1rem;font-size:.92rem}
-footer a{color:var(--yellow)}
+footer{background:var(--ink);color:var(--ink);text-align:center;padding:3rem 1rem 2rem;font-size:.95rem}
+.slip{position:relative;max-width:24rem;margin:0 auto;background:var(--paper);padding:1.6rem 1.3rem 1.2rem;font-family:ui-monospace,Consolas,"Courier New",monospace;rotate:-1deg}
+.slip::before,.slip::after{content:"";position:absolute;left:0;right:0;height:14px;background:linear-gradient(135deg,var(--paper) 25%,transparent 25%) 0 0/20px 20px repeat-x,linear-gradient(225deg,var(--paper) 25%,transparent 25%) 0 0/20px 20px repeat-x}
+.slip::before{top:-14px;scale:1 -1}.slip::after{bottom:-14px}
+.slip img{width:72px;height:72px;border-radius:18px;border:4px solid var(--ink)}
+.slip strong{display:block;font-size:1.15rem;margin:.5rem 0 0;text-transform:uppercase}
+.slip dl{margin:1rem 0;border-block:3px dashed var(--ink);padding:.6rem 0}
+.slip dl div{display:flex;justify-content:space-between;gap:1rem;text-align:left}
+.slip dd{margin:0;font-weight:700}
+.slip .total{font-size:1.2rem;font-weight:900;color:var(--pink)}
+.bars{height:46px;margin:1rem auto .4rem;max-width:15rem;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 5px,var(--ink) 5px 6px,transparent 6px 10px,var(--ink) 10px 15px,transparent 15px 18px)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin:2.6rem 0 1.2rem}
+.links a{color:var(--ink);background:var(--yellow);text-decoration:none;font-weight:900;border-radius:99px;padding:.6rem 1.2rem;box-shadow:0 5px 0 #000}
+.links a:active{translate:0 3px;box-shadow:0 2px 0 #000}
+.fine{color:var(--paper);opacity:.8;font-size:.8rem;max-width:26rem;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -152,15 +165,33 @@ footer a{color:var(--yellow)}
 </section>
 
 <footer>
-  All companies, plans and prices in the game are made up.<br>
-  <a href="/cancel-kar-ke-dikhao-privacy/">Privacy Policy</a> &middot; Dev Ankit &middot; Google Play is a trademark of Google LLC.
+  <div class="slip">
+    <img src="icon.webp" alt="" width="72" height="72" loading="lazy">
+    <strong>Cancel Kar Ke Dikhao</strong>
+    <div>ScamCorp Pvt. Ltd. receipt</div>
+    <dl>
+      <div><dt>Scrolling to the bottom</dt><dd>$49</dd></div>
+      <div><dt>Reading this footer</dt><dd>$99</dd></div>
+      <div><dt>Looking surprised</dt><dd>$10</dd></div>
+      <div class="total"><dt>TOTAL DUE</dt><dd>$158</dd></div>
+    </dl>
+    <div>Relax, it is all made up. No money is charged.</div>
+    <div class="bars" aria-hidden="true"></div>
+    <div>THANK YOU. NO REFUNDS.</div>
+  </div>
+  <nav class="links">
+    <a href="https://play.google.com/store/apps/details?id=com.cancelkarkedikhao.app">&#9654; Google Play</a>
+    <a href="/cancel-kar-ke-dikhao-privacy/">Privacy Policy</a>
+    <a href="#">&#8593; Back to top</a>
+  </nav>
+  <p class="fine">All companies, plans and prices in the game are made up. &copy; Dev Ankit. Google Play is a trademark of Google LLC.</p>
 </footer>
 
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
   var run=$('run'),keep=$('keep'),a=$('arena'),say=$('say'),bill=$('bill'),face=$('face'),box=a.closest('.window');
-  var step=0,money=999,last=0,timer;
+  var step=0,money=999,last=0;
   function replay(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
   function talk(t){say.textContent=t;replay(face,'lol')}
   function charge(n){money+=n;bill.textContent='$'+money.toLocaleString('en-US');replay(bill,'bump')}
@@ -201,23 +232,21 @@ footer a{color:var(--yellow)}
   ];
   function finish(){
     run.hidden=true;charge(2000);talk('DECLINED! Haha. My lawyer says thank you. 😂');
-    var s=document.createElement('div');s.className='stamp';s.textContent='DECLINED';a.appendChild(s);replay(box,'shake');
+    replay(box,'shake');
     for(var i=0;i<18;i++){
       var f=document.createElement('span');f.className='bit';f.textContent=['🧾','💸','🪙'][i%3];
       f.style.left=Math.random()*92+'%';f.style.animationDelay=Math.random()*.7+'s';a.appendChild(f);
     }
-    timer=setTimeout(function(){
-      s.remove();
-      pop('Think you can do better?',[
-        ['▶ Beat me in the real game','#ffc52e',function(){location.href='https://play.google.com/store/apps/details?id=com.cancelkarkedikhao.app'}],
-        ['Try again (brave)','#fff7ea',reset]
-      ]);
-      a.querySelector('.pop .x').onclick=reset;
-    },2200);
+    pop('Think you can do better?',[
+      ['▶ Beat me in the real game','#ffc52e',function(){location.href='https://play.google.com/store/apps/details?id=com.cancelkarkedikhao.app'}],
+      ['Try again (brave)','#fff7ea',reset]
+    ]);
+    var card=a.querySelector('.pop'),s=document.createElement('div');
+    s.className='stamp';s.textContent='DECLINED';card.insertBefore(s,card.querySelector('h3'));
+    card.querySelector('.x').onclick=reset;
   }
   function reset(){
-    clearTimeout(timer);
-    [].slice.call(a.querySelectorAll('.pop,.stamp,.bit')).forEach(function(e){e.remove()});
+    [].slice.call(a.querySelectorAll('.pop,.bit')).forEach(function(e){e.remove()});
     step=0;money=999;bill.textContent='$999';run.hidden=false;keep.hidden=true;
     run.textContent='Cancel my plan';run.removeAttribute('style');talk('Back again? I missed your wallet. 🥰');
   }
