@@ -49,7 +49,9 @@ section{padding:3.5rem 0}
 .pop h3{font-size:1.3rem}
 #arena .pop .btn{position:static;translate:none;white-space:normal}
 .pop .x{position:absolute;right:.5rem;top:.3rem;background:none;border:0;font-size:1.5rem;font-weight:900;cursor:pointer;color:var(--ink)}
-.stamp{align-self:center;rotate:-7deg;font-size:clamp(1.9rem,10vw,3rem);line-height:1.2;font-weight:900;color:#d4145a;background:var(--paper);border:7px double #d4145a;border-radius:14px;padding:0 .7rem;animation:slam .35s ease-in}
+.pop:has(.stamp){padding-top:4rem}
+.stamp{position:absolute;left:50%;top:4.6rem;translate:-50% -50%;rotate:-12deg;z-index:-1;font-size:clamp(2.6rem,15vw,4.4rem);font-weight:900;white-space:nowrap;color:#d4145a;opacity:.32;border:7px double #d4145a;border-radius:14px;padding:0 .6rem;pointer-events:none;animation:slam .35s ease-in}
+@keyframes slam{from{scale:3;opacity:0}}
 .bit{position:absolute;top:0;z-index:6;font-size:1.6rem;opacity:0;animation:fall 1.8s ease-in forwards;pointer-events:none}
 .shake{animation:shake .45s}
 [hidden]{display:none!important}
@@ -58,7 +60,6 @@ section{padding:3.5rem 0}
 @keyframes bump{50%{scale:1.6}}
 @keyframes beg{50%{scale:1.09}}
 @keyframes pop{from{scale:.2;rotate:-10deg}}
-@keyframes slam{from{scale:4;opacity:0}}
 @keyframes fall{10%{opacity:1}80%{opacity:1}to{top:90%;rotate:520deg;opacity:0}}
 @keyframes shake{20%,60%{translate:-10px 0}40%,80%{translate:10px 0}}
 .show{background:repeating-conic-gradient(from 0deg at 50% 55%,#3d1c5e 0 8deg,#4a2270 8deg 16deg);border-bottom:5px solid var(--ink);color:#fff;overflow:hidden}
